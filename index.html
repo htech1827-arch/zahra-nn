@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>قروب البنات - نسخة مطوّلة 🔥</title>
+
+<style>
+body{
+    margin:0;
+    background:#0b141a;
+    font-family:Arial;
+    direction:rtl;
+}
+
+#phone{
+    width:min(92vw,460px);
+    margin:20px auto;
+    background:#111;
+    border-radius:25px;
+    overflow:hidden;
+}
+
+#header{
+    background:#075e54;
+    color:white;
+    padding:12px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+#header img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+}
+
+#chat{
+    background:#e5ddd5;
+    height:520px;
+    padding:10px;
+    overflow-y:auto;
+}
+
+.msg{
+    padding:10px;
+    margin:10px;
+    border-radius:12px;
+    max-width:75%;
+}
+
+.them{ background:white; }
+.me{ background:#dcf8c6; margin-left:auto; }
+
+.name{ font-size:12px; font-weight:bold; }
+.time{ font-size:10px; color:gray; }
+
+#typing{
+    font-size:12px;
+    color:#666;
+    margin:5px;
+    height:18px;
+}
+
+#choices{
+    background:#111;
+    padding:10px;
+    text-align:center;
+}
+
+button{
+    margin:5px;
+    padding:10px 15px;
+    border:none;
+    border-radius:20px;
+    background:#25d366;
+    color:white;
+}
+
+#resultBox{
+    display:none;
+    text-align:center;
+    padding:30px;
+    background:#111;
+    color:white;
+    border-radius:20px;
+    width:min(92vw,460px);
+    margin:20px auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="phone">
+<div id="header">
+<img src="https://i.imgur.com/Z6X6K8H.png">
+<div>
+<div>قروب البنات 🔥</div>
+<div style="font-size:12px;">متصل الآن</div>
+</div>
+</div>
+
+<div id="chat"></div>
+<div id="typing">يكتب الآن...</div>
+<div id="choices"></div>
+</div>
+
+<div id="resultBox"></div>
+
+<script>
+let chat=document.getElementById("chat");
+let choices=document.getElementById("choices");
+let typing=document.getElementById("typing");
+let resultBox=document.getElementById("resultBox");
+
+let influence=0;
+let username=prompt("اكتبي اسمك 👀");
+
+function wait(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function time(){
+ let d=new Date();
+ return d.getHours()+":"+("0"+d.getMinutes()).slice(-2);
+}
+
+function msg(name,text,type="them"){
+ let div=document.createElement("div");
+ div.className="msg "+type;
+ div.innerHTML=`
+ <div class="name">${name}</div>
+ ${text}
+ <div class="time">${time()}</div>`;
+ chat.appendChild(div);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+function typingNow(name){
+ typing.innerText=name+" يكتب...";
+}
+
+function stopTyping(){
+ typing.innerText="";
+}
+
+function options(arr){
+ choices.innerHTML="";
+ arr.forEach(o=>{
+  let b=document.createElement("button");
+  b.innerText=o.text;
+  b.onclick=o.action;
+  choices.appendChild(b);
+ });
+}
+
+/* بداية أطول */
+async function start(){
+
+await wait(800);
+typingNow("نوف");
+await wait(1500);
+stopTyping();
+msg("نوف","بنات شفتوا الترند الجديد؟ 🔥");
+
+await wait(1600);
+typingNow("رهف");
+await wait(1500);
+stopTyping();
+msg("رهف","اي شفته 😭 مرة منتشر");
+
+await wait(1600);
+typingNow("سارة");
+await wait(1500);
+stopTyping();
+msg("سارة","بس أحسه مبالغ فيه شوي بصراحة");
+
+await wait(1600);
+msg("رهف",username+" انتي ليه ساكته؟ 👀");
+
+await wait(1400);
+typingNow("نوف");
+await wait(1400);
+stopTyping();
+msg("نوف","قولي رأيك لا تسكتين");
+
+await wait(1200);
+
+options([
+ {text:"ما فهمته", action:()=>step1("ما فهمته")},
+ {text:"حلو بس مو مرة", action:()=>step1("حلو بس مو مرة")},
+ {text:"اوكي يعجبني", action:()=>step1("اوكي يعجبني")}
+]);
+
+}
+
+/* المرحلة 1 أطول */
+async function step1(choice){
+ influence++;
+ choices.innerHTML="";
+ msg(username,choice,"me");
+
+ await wait(1700);
+ msg("رهف","يعني مو فاهمة الفكرة؟ 😭");
+
+ await wait(1700);
+ msg("نوف","عادي بشرح لك إذا تبين");
+
+ await wait(1700);
+ msg("سارة","مو لازم تضغطون عليها ترى");
+
+ await wait(1800);
+ msg("رهف","بس الكل يسويه حرفيًا 😏");
+
+ await wait(1800);
+ msg("نوف","مو شرط الكل يعني لازم تسويه");
+
+ await wait(1800);
+ msg("رهف","لا بس اللي ما يسويه يعتبر خارج الجو شوي");
+
+ await wait(1800);
+
+ options([
+  {text:"طيب وروني", action:()=>step2("طيب وروني")},
+  {text:"لا ما يناسبني", action:()=>step2("لا ما يناسبني")},
+  {text:"يمكن أجرب", action:()=>step2("يمكن أجرب")}
+ ]);
+}
+
+/* المرحلة 2 أطول + توتر */
+async function step2(choice){
+ influence++;
+ choices.innerHTML="";
+ msg(username,choice,"me");
+
+ await wait(1700);
+ msg("نوف","ييي كذا الحماس 😂🔥");
+
+ await wait(1700);
+ msg("رهف","بنصور فيديو بعد شوي وننزله");
+
+ await wait(1700);
+ msg("سارة","بس مو كل شيء لازم يتحول ترند");
+
+ await wait(1800);
+ msg("رهف","بس لو ما سويتيه بتكونين مختلفة شوي 😏");
+
+ await wait(1800);
+ msg("نوف","رهف لا تقسين بالكلام");
+
+ await wait(1800);
+ msg("رهف","أنا أقول الواقع بس");
+
+ await wait(2000);
+
+ options([
+  {text:"تمام بسوي", action:()=>step3("تمام بسوي")},
+  {text:"مو متأكدة", action:()=>step3("مو متأكدة")},
+  {text:"لا خلاص", action:()=>step3("لا خلاص")}
+ ]);
+}
+
+/* المرحلة 3 + توتر أعلى */
+async function step3(choice){
+ influence++;
+ choices.innerHTML="";
+ msg(username,choice,"me");
+
+ await wait(1700);
+ msg("رهف","غريب إنك مترددة لهالدرجة 😐");
+
+ await wait(1700);
+ msg("نوف","يمكن مو جوها فعلاً");
+
+ await wait(1700);
+ msg("سارة","عادي كل واحد له راحته");
+
+ await wait(1800);
+ msg("رهف","بس أحس فيه ناس ما تواكبنا هنا");
+
+ await wait(1800);
+ msg("نوف","رهف وش فيك؟");
+
+ await wait(1800);
+ msg("رهف","ما أدري بس أحس الفرق واضح");
+
+ await wait(2000);
+
+ showResult();
+}
+
+/* تحليل طويل وصريح */
+function showResult(){
+ document.getElementById("phone").style.display="none";
+ resultBox.style.display="block";
+
+ let result="";
+
+ if(influence<=1){
+  result=`
+  👑 تحليل الشخصية (صريح):
+
+  أنتِ شخصية مستقلة جدًا، وهذا واضح من ردودك إنك ما تدخلين أي شيء بسرعة.
+  تميلين للفهم قبل الموافقة، وهذا يعطيك قوة عقلية وتحليلية عالية.
+
+  لكن بصراحة:
+  أحيانًا هذا يخليك تبين كأنك “منعزلة اجتماعيًا” أو متأخرة في التفاعل،
+  مو لأنك ما تبين، لكن لأنك تفكرين زيادة عن اللازم.
+
+  في القروبات، أنتِ غالبًا ما تمشين مع الضغط،
+  وهذا شيء قوي، لكن ممكن يخلي البعض يحس إنك بعيدة أو غير مشاركة.
+
+  💡 النتيجة الصريحة:
+  أنتِ شخصية قوية، لكن تميلين للعقل أكثر من الجو الاجتماعي.
+  `;
+ }else{
+  result=`
+  ⚖️ تحليل الشخصية (صريح):
+
+  أنتِ شخصية اجتماعية تميلين للاندماج مع المجموعة،
+  وتحبين الجو الجماعي وتفهمين الناس بسرعة.
+
+  لكن بصراحة:
+  أحيانًا ممكن تتأثرين برأي المجموعة أكثر من اللازم،
+  وهذا يخليك تغيّرين رأيك حسب الجو حولك.
+
+  هذا مو شيء سلبي بالكامل، لأنه يخليك اجتماعية وسهلة التكيف،
+  لكن ممكن أحيانًا يخليك تترددين في قراراتك الخاصة.
+
+  💡 النتيجة الصريحة:
+  أنتِ شخصية مرنة اجتماعيًا، قوية في التفاعل لكن تحتاجين ثبات أكثر في القرار.
+  `;
+ }
+
+ resultBox.innerHTML=`
+ <h2>✨ تحليل الشخصية النهائي</h2>
+ <p style="font-size:15px;line-height:1.8;margin-top:15px">${result}</p>
+ <p style="font-size:12px;color:#aaa;margin-top:10px;">
+ مبني على سلوكك داخل المحادثة بالكامل 💬
+ </p>
+ `;
+}
+
+start();
+</script>
+
+</body>
+</html>
